@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ICT MCQ Answer Key — Alim 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1a1c22; --muted:#6b7280; --line:#e6e8ee; --bg:#f5f6f9;
+    --card:#ffffff; --accent:#4f46e5; --accent-soft:#eef0fe;
+    --ok:#16a34a; --ok-soft:#e9f7ef; --ok-line:#bfe6cd;
+    --warn:#b45309; --warn-soft:#fef4e6; --warn-line:#f4d9a8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter','Hind Siliguri',system-ui,sans-serif;
+    background:var(--bg); color:var(--ink); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  .bn{font-family:'Hind Siliguri','Inter',sans-serif;}
+  .wrap{max-width:900px;margin:0 auto;padding:0 5% 80px;}
+
+  /* Header */
+  header{
+    background:linear-gradient(135deg,#4f46e5 0%,#6d28d9 100%);
+    color:#fff; padding:52px 0 44px; margin-bottom:34px;
+  }
+  header .wrap{padding-top:0;padding-bottom:0;}
+  .kicker{font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+    font-weight:600;opacity:.85;margin-bottom:14px;}
+  header h1{font-size:2.15rem;font-weight:800;line-height:1.15;letter-spacing:-.02em;}
+  header h1 .bn{font-weight:700;}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;}
+  .pill{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.25);
+    padding:6px 13px;border-radius:999px;font-size:.82rem;font-weight:500;backdrop-filter:blur(4px);}
+
+  /* Quick answer key */
+  .section-label{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;margin:6px 0 16px;}
+  .keygrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));
+    gap:10px;margin-bottom:14px;}
+  .keychip{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:10px 6px;text-align:center;box-shadow:0 1px 2px rgba(20,20,40,.04);}
+  .keychip .q{font-size:.72rem;color:var(--muted);font-weight:600;}
+  .keychip .a{font-size:1.15rem;font-weight:800;color:var(--accent);margin-top:2px;}
+  .keychip .a .bn{font-weight:700;}
+  .keychip .n{font-size:.7rem;color:var(--muted);}
+
+  .legend{font-size:.82rem;color:var(--muted);margin:4px 0 30px;}
+  .legend b{color:var(--ink);}
+
+  /* Notice */
+  .notice{background:var(--warn-soft);border:1px solid var(--warn-line);
+    border-radius:14px;padding:16px 18px;margin-bottom:34px;font-size:.9rem;color:#7c4a08;}
+  .notice b{color:var(--warn);}
+
+  /* Question cards */
+  .q-card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 22px 18px;margin-bottom:18px;box-shadow:0 1px 3px rgba(20,20,40,.05);}
+  .q-head{display:flex;gap:14px;align-items:flex-start;margin-bottom:16px;}
+  .q-num{flex:none;width:38px;height:38px;border-radius:10px;background:var(--accent-soft);
+    color:var(--accent);font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+  .q-text{font-size:1.06rem;font-weight:600;line-height:1.5;}
+  .q-gloss{display:block;font-family:'Inter',sans-serif;font-size:.86rem;color:var(--muted);
+    font-weight:400;margin-top:4px;}
+
+  .opts{display:flex;flex-direction:column;gap:8px;margin:0 0 14px;}
+  .opt{display:flex;gap:11px;align-items:flex-start;padding:9px 13px;border-radius:10px;
+    border:1px solid var(--line);font-size:.96rem;}
+  .opt .lbl{flex:none;width:22px;height:22px;border-radius:6px;background:#f1f2f6;
+    color:var(--muted);font-weight:700;font-size:.8rem;display:flex;align-items:center;justify-content:center;
+    font-family:'Hind Siliguri',sans-serif;}
+  .opt.correct{background:var(--ok-soft);border-color:var(--ok-line);}
+  .opt.correct .lbl{background:var(--ok);color:#fff;}
+  .opt.correct .otext{font-weight:600;color:#14532d;}
+  .opt .check{margin-left:auto;color:var(--ok);font-weight:800;flex:none;}
+  .mono{font-family:'Inter',ui-monospace,monospace;}
+
+  .reason{display:flex;gap:9px;align-items:flex-start;background:#fafbff;
+    border-left:3px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;
+    font-size:.9rem;color:#374151;}
+  .reason .rk{font-weight:700;color:var(--accent);flex:none;}
+  .reason.amb{background:var(--warn-soft);border-left-color:var(--warn);color:#7c4a08;}
+  .reason.amb .rk{color:var(--warn);}
+
+  .grp{display:flex;align-items:center;gap:12px;margin:40px 0 18px;}
+  .grp::before,.grp::after{content:"";flex:1;height:1px;background:var(--line);}
+  .grp span{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);font-weight:700;}
+
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:40px;
+    padding-top:24px;border-top:1px solid var(--line);}
+
+  @media(max-width:560px){
+    header h1{font-size:1.7rem;}
+    .q-text{font-size:1rem;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Answer Key · Fully Solved</div>
+    <h1>তথ্য ও যোগাযোগ প্রযুক্তি<br><span class="bn">বহুনির্বাচনি সমাধান</span></h1>
+    <div class="meta">
+      <span class="pill">আলিম পরীক্ষা ২০২৬</span>
+      <span class="pill">বিষয় কোড: 240</span>
+      <span class="pill">সেট: ক</span>
+      <span class="pill">২৫টি প্রশ্ন · সবগুলো সমাধানকৃত</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- QUICK KEY -->
+  <div class="section-label">দ্রুত উত্তরমালা · Quick Answer Key</div>
+  <div class="keygrid">
+    <div class="keychip"><div class="q">Q1</div><div class="a bn">ঘ</div><div class="n">4</div></div>
+    <div class="keychip"><div class="q">Q2</div><div class="a bn">ক</div><div class="n">1</div></div>
+    <div class="keychip"><div class="q">Q3</div><div class="a bn">ঘ</div><div class="n">4</div></div>
+    <div class="keychip"><div class="q">Q4</div><div class="a bn">গ</div><div class="n">3</div></div>
+    <div class="keychip"><div class="q">Q5</div><div class="a bn">ক</div><div class="n">1</div></div>
+    <div class="keychip"><div class="q">Q6</div><div class="a bn">গ</div><div class="n">3</div></div>
+    <div class="keychip"><div class="q">Q7</div><div class="a bn">গ</div><div class="n">3</div></div>
+    <div class="keychip"><div class="q">Q8</div><div class="a bn">খ</div><div class="n">2</div></div>
+    <div class="keychip"><div class="q">Q9</div><div class="a bn">গ</div><div class="n">3</div></div>
+    <div class="keychip"><div class="q">Q10</div><div class="a bn">খ</div><div class="n">2</div></div>
+    <div class="keychip"><div class="q">Q11</div><div class="a bn">ক</div><div class="n">1</div></div>
+    <div class="keychip"><div class="q">Q12</div><div class="a bn">ঘ</div><div class="n">4</div></div>
+    <div class="keychip"><div class="q">Q13</div><div class="a bn">ক</div><div class="n">1</div></div>
+    <div class="keychip"><div class="q">Q14</div><div class="a bn">ক</div><div class="n">1</div></div>
+    <div class="keychip"><div class="q">Q15</div><div class="a bn">ক</div><div class="n">1</div></div>
+    <div class="keychip"><div class="q">Q16</div><div class="a bn">গ</div><div class="n">3</div></div>
+    <div class="keychip"><div class="q">Q17</div><div class="a bn">গ</div><div class="n">3</div></div>
+    <div class="keychip"><div class="q">Q18</div><div class="a bn">ঘ</div><div class="n">4</div></div>
+    <div class="keychip"><div class="q">Q19</div><div class="a bn">ক</div><div class="n">1</div></div>
+    <div class="keychip"><div class="q">Q20</div><div class="a bn">খ</div><div class="n">2</div></div>
+    <div class="keychip"><div class="q">Q21</div><div class="a bn">খ</div><div class="n">2</div></div>
+    <div class="keychip"><div class="q">Q22</div><div class="a bn">ক</div><div class="n">1</div></div>
+    <div class="keychip"><div class="q">Q23</div><div class="a bn">খ</div><div class="n">2</div></div>
+    <div class="keychip"><div class="q">Q24</div><div class="a bn">খ</div><div class="n">2</div></div>
+    <div class="keychip"><div class="q">Q25</div><div class="a bn">গ</div><div class="n">3</div></div>
+  </div>
+  <div class="legend">অপশন নম্বর · Option numbers: <b>ক = 1</b>, <b>খ = 2</b>, <b>গ = 3</b>, <b>ঘ = 4</b></div>
+
+  <div class="notice">
+    <b>খেয়াল করুন / Note:</b> কাগজে হাতে দেওয়া কয়েকটি টিক ভুল ছিল (যেমন Q4, Q7, Q8, Q23, Q24) — এখানে প্রকৃত সঠিক উত্তর দেওয়া হয়েছে।
+    এছাড়া <b>Q3</b> ও <b>Q17</b>-এ বইভেদে মতভেদ আছে, নিচে ব্যাখ্যায় উল্লেখ করা হলো।
+  </div>
+
+  <!-- ================= PAGE 2 : Q1–Q11 ================= -->
+  <div class="grp"><span>প্রশ্ন ১–১১</span></div>
+
+  <!-- Q1 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১</div>
+      <div class="q-text bn">অনাকাঙ্ক্ষিত ই-মেইল কিংবা মেসেজ পাঠানোকে কী বলে?
+        <span class="q-gloss">Sending unwanted email or messages is called?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext bn">ফিশিং</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">হ্যাকিং</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext bn">প্লেজিয়ারিজম</span></div>
+      <div class="opt correct"><span class="lbl">ঘ</span><span class="otext bn">স্প্যামিং</span><span class="check">✓</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>Sending unsolicited bulk email/messages = <b>Spamming</b>.</span></div>
+  </div>
+
+  <!-- Q2 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">২</div>
+      <div class="q-text bn">নিচের কোনটি প্রটোকল কনভার্টার?
+        <span class="q-gloss">Which one is a protocol converter?</span></div></div>
+    <div class="opts">
+      <div class="opt correct"><span class="lbl">ক</span><span class="otext bn">গেটওয়ে</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">হাব</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext bn">সুইচ</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext bn">রিপিটার</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>A <b>gateway</b> connects networks using different protocols and converts between them.</span></div>
+  </div>
+
+  <!-- Q3 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">৩</div>
+      <div class="q-text bn">উদ্দীপকের “Alia Madrasah” লাইনটির আউটপুট কেমন হবে?
+        <span class="q-gloss">Code: &lt;h6&gt;&lt;u&gt;Alia Madrasah&lt;/u&gt;&lt;/h6&gt; — how is it displayed?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext bn">ইটালিক</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">বোল্ড</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext bn">হেডিং বড় হবে</span></div>
+      <div class="opt correct"><span class="lbl">ঘ</span><span class="otext bn">আন্ডারলাইন</span><span class="check">✓</span></div>
+    </div>
+    <div class="reason amb"><span class="rk">নোট</span><span>The <span class="mono">&lt;u&gt;</span> tag makes it <b>underlined</b>. Note: <span class="mono">&lt;h6&gt;</span> is the <i>smallest</i> heading (so “heading big” is wrong) and it also renders bold by default — a few keys accept <b>বোল্ড</b>, but the specific effect of <span class="mono">&lt;u&gt;</span> is underline.</span></div>
+  </div>
+
+  <!-- Q4 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">৪</div>
+      <div class="q-text bn">উদ্দীপকের ৩ নং লাইনে কী পরিবর্তন করলে নতুন একটি ওয়েবপেইজ ওপেন হবে?
+        <span class="q-gloss">Line 3 is &lt;p&gt;Teachers info&lt;/p&gt; — which change opens a new webpage (link)?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext mono">&lt;p&gt;…&lt;/p&gt;</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext mono">&lt;href&gt;…&lt;/href&gt;</span></div>
+      <div class="opt correct"><span class="lbl">গ</span><span class="otext mono">&lt;a&gt;…&lt;/a&gt;</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext mono">&lt;br&gt;…&lt;/br&gt;</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>A hyperlink uses the anchor tag <span class="mono">&lt;a href="…"&gt;…&lt;/a&gt;</span>. (<span class="mono">href</span> is an attribute of <span class="mono">&lt;a&gt;</span>, not a tag.)</span></div>
+  </div>
+
+  <!-- Q5 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">৫</div>
+      <div class="q-text bn">তিনটি পূর্ণসংখ্যা ইনপুটের জন্য নিচের কোনটি সঠিক?
+        <span class="q-gloss">Correct statement to input three integers?</span></div></div>
+    <div class="opts">
+      <div class="opt correct"><span class="lbl">ক</span><span class="otext mono">Scanf("%d%d%d", &amp;a, &amp;b, &amp;c);</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext mono">Scan("%d%d%d", &amp;a, &amp;b,);</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext mono">Prinf("%d%d%d", &amp;a, &amp;b, &amp;c);</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext mono">Print("%d%d%d", &amp;a, &amp;b, &amp;c);</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>Input uses <span class="mono">scanf()</span> with three <span class="mono">%d</span> specifiers and the addresses of all three variables — only (ক) is correct.</span></div>
+  </div>
+
+  <!-- Q6 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">৬</div>
+      <div class="q-text bn">ASCII-7 কোডের মাধ্যমে সর্বোচ্চ কতটি অক্ষর বা চিহ্নকে কোডভুক্ত করা যায়?
+        <span class="q-gloss">Max characters representable by 7-bit ASCII?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext bn">৮</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">৬৪</span></div>
+      <div class="opt correct"><span class="lbl">গ</span><span class="otext bn">১২৮</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext bn">২৫৬</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>2<sup>7</sup> = <b>128</b> distinct codes.</span></div>
+  </div>
+
+  <!-- Q7 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">৭</div>
+      <div class="q-text bn">bmed.jpg নামে ইমেজটি ওয়েবপেজে প্রদর্শনের কোড কোনটি?
+        <span class="q-gloss">Correct code to display the image bmed.jpg?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext mono">&lt;image&gt; src=bmed.jpg &lt;/image&gt;</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext mono">&lt;image&gt;&lt;b&gt;bmed.jpg&lt;/b&gt;&lt;/image&gt;</span></div>
+      <div class="opt correct"><span class="lbl">গ</span><span class="otext mono">&lt;img src="bmed.jpg"&gt;</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext mono">&lt;img scr=bmed.jpg&gt;</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>Images use <span class="mono">&lt;img src="…"&gt;</span>. Option (ঘ) misspells <span class="mono">src</span> as <span class="mono">scr</span>.</span></div>
+  </div>
+
+  <!-- Q8 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">৮</div>
+      <div class="q-text bn">সার্চ ইঞ্জিন হলো— <span class="q-gloss">Which are search engines? &nbsp;i. Yahoo &nbsp;ii. Mozila &nbsp;iii. Bing</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext">i ও ii</span></div>
+      <div class="opt correct"><span class="lbl">খ</span><span class="otext">i ও iii</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext">ii ও iii</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext">i, ii ও iii</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span><b>Yahoo</b> and <b>Bing</b> are search engines. <b>Mozilla</b> (Firefox) is a web <i>browser</i>, not a search engine.</span></div>
+  </div>
+
+  <!-- Q9 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">৯</div>
+      <div class="q-text bn">শিক্ষক কোন বায়োমেট্রিক পদ্ধতি ব্যবহার করে ল্যাবে প্রবেশ করেন?
+        <span class="q-gloss">Looking at a device opens the door — which biometric method?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext bn">ত্বকের টিস্যু</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">আঙ্গুলের ছাপ</span></div>
+      <div class="opt correct"><span class="lbl">গ</span><span class="otext bn">চোখের আইরিশ</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext bn">কণ্ঠস্বর যাচাই</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>Unlocking by <i>looking</i> at a scanner = <b>iris (eye) recognition</b>.</span></div>
+  </div>
+
+  <!-- Q10 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১০</div>
+      <div class="q-text bn">সমুদ্র সৈকতে বেড়ানোর অনুভূতি পাওয়ার প্রযুক্তিটি ব্যবহৃত হয়—
+        <span class="q-gloss">The “beach feeling” helmet = Virtual Reality. Used in? &nbsp;i. Flight training &nbsp;ii. Identifying a person &nbsp;iii. Army training</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext">i ও ii</span></div>
+      <div class="opt correct"><span class="lbl">খ</span><span class="otext">i ও iii</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext">ii ও iii</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext">i, ii ও iii</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>This is <b>Virtual Reality</b> — used in flight (i) and military (iii) training. Identifying a person (ii) is biometrics, not VR.</span></div>
+  </div>
+
+  <!-- Q11 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১১</div>
+      <div class="q-text bn">অন্যের কম্পিউটার নিজের নিয়ন্ত্রণে এনে ব্যবহার করাকে কী বলে?
+        <span class="q-gloss">Taking control of someone else's computer is called?</span></div></div>
+    <div class="opts">
+      <div class="opt correct"><span class="lbl">ক</span><span class="otext bn">হ্যাকিং</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">স্প্যামিং</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext bn">ফিশিং</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext bn">প্লেজিয়ারিজম</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>Gaining unauthorized control of another's computer = <b>Hacking</b>.</span></div>
+  </div>
+
+  <!-- ================= PAGE 1 : Q12–Q25 ================= -->
+  <div class="grp"><span>প্রশ্ন ১২–২৫</span></div>
+
+  <!-- Q12 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১২</div>
+      <div class="q-text bn">কম্পিউটার নেটওয়ার্কে নিচের কোনটি সাধারণত বিল্ট-ইন হিসেবে ব্যবহৃত হয়?
+        <span class="q-gloss">Which is generally built-in for computer networking?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext bn">সুইচ</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">মডেম</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext bn">রাউটার</span></div>
+      <div class="opt correct"><span class="lbl">ঘ</span><span class="otext">NIC</span><span class="check">✓</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>The <b>NIC</b> (Network Interface Card) is built into the computer/motherboard.</span></div>
+  </div>
+
+  <!-- Q13 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১৩</div>
+      <div class="q-text bn">নিচের কোন গেইটে ইনপুট সত্য হলে আউটপুট মিথ্যা হবে?
+        <span class="q-gloss">Which gate gives output = false when input = true?</span></div></div>
+    <div class="opts">
+      <div class="opt correct"><span class="lbl">ক</span><span class="otext">NOT</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext">AND</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext">OR</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext">NAND</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>The <b>NOT</b> (inverter) gate always outputs the opposite: 1 → 0.</span></div>
+  </div>
+
+  <!-- Q14 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১৪</div>
+      <div class="q-text bn">উদ্দীপকে P এর আউটপুট কত?
+        <span class="q-gloss">Circuit: A→NOR, B→NOR, both into a NAND → P. Find P.</span></div></div>
+    <div class="opts">
+      <div class="opt correct"><span class="lbl">ক</span><span class="otext mono">A + B</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext mono">AB</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext mono">Ā · B̄</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext mono">Ā + B̄</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>The two NOR gates invert the inputs → <span class="mono">Ā, B̄</span>. The NAND of them = <span class="mono">(Ā·B̄)′ = A + B</span> (De Morgan's law).</span></div>
+  </div>
+
+  <!-- Q15 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১৫</div>
+      <div class="q-text bn">উদ্দীপকে P এর মান 1 হলে—
+        <span class="q-gloss">P = A + B equals 1 when? &nbsp;i. A=1,B=0 &nbsp;ii. A=1,B=1 &nbsp;iii. A=0,B=0</span></div></div>
+    <div class="opts">
+      <div class="opt correct"><span class="lbl">ক</span><span class="otext">i ও ii</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext">ii ও iii</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext">i ও iii</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext">i, ii ও iii</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>P = A + B = 1 when at least one input is 1 → true for (1,0) and (1,1); (0,0) gives 0.</span></div>
+  </div>
+
+  <!-- Q16 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১৬</div>
+      <div class="q-text bn">NOR গেইটের আউটপুট কখন 1 হবে?
+        <span class="q-gloss">When is a NOR gate's output 1?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext bn">যখন ১টি ইনপুট 0 হয়</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">যখন ১টি ইনপুট 1 হয়</span></div>
+      <div class="opt correct"><span class="lbl">গ</span><span class="otext bn">যখন সবগুলো ইনপুট 0 হয়</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext bn">যখন সবগুলো ইনপুট 1 হয়</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>NOR outputs <b>1 only when every input is 0</b>.</span></div>
+  </div>
+
+  <!-- Q17 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১৭</div>
+      <div class="q-text bn">রিলেশনাল অপারেটর কয়টি?
+        <span class="q-gloss">How many relational operators (in C)?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext bn">৪</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">৫</span></div>
+      <div class="opt correct"><span class="lbl">গ</span><span class="otext bn">৬</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext bn">৭</span></div>
+    </div>
+    <div class="reason amb"><span class="rk">নোট</span><span>Most ICT textbooks count <b>6</b>: <span class="mono">&lt; &nbsp;&lt;= &nbsp;&gt; &nbsp;&gt;= &nbsp;== &nbsp;!=</span>. (Strict K&amp;R C counts only <span class="mono">&lt; &lt;= &gt; &gt;=</span> as relational = <b>4</b>, treating <span class="mono">==, !=</span> as equality operators — a few keys mark ৪.)</span></div>
+  </div>
+
+  <!-- Q18 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১৮</div>
+      <div class="q-text bn">103 সংখ্যাটি হল—
+        <span class="q-gloss">The numeral 103 is valid as? &nbsp;i. Decimal &nbsp;ii. Octal &nbsp;iii. Hexadecimal</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext">i ও ii</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext">i ও iii</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext">ii ও iii</span></div>
+      <div class="opt correct"><span class="lbl">ঘ</span><span class="otext">i, ii ও iii</span><span class="check">✓</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>Digits 1, 0, 3 are valid in decimal (0–9), octal (0–7) <i>and</i> hexadecimal (0–F) — so 103 is a valid numeral in all three systems.</span></div>
+  </div>
+
+  <!-- Q19 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">১৯</div>
+      <div class="q-text mono">for (i=2; i&lt;=15; i=i+3) printf("%d,", i)
+        <span class="q-gloss bn">স্টেটমেন্টটির ফলাফল কোনটি? / Output of this statement?</span></div></div>
+    <div class="opts">
+      <div class="opt correct"><span class="lbl">ক</span><span class="otext mono">2, 5, 8, 11, 14</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext mono">14, 11, 8, 5, 2</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext mono">12, 10, 8, 6, 4, 2</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext mono">2, 4, 6, 8, 10, 12</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>Start 2, step +3, run while ≤15 → 2, 5, 8, 11, 14 (next is 17 &gt; 15, stops).</span></div>
+  </div>
+
+  <!-- Q20 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">২০</div>
+      <div class="q-text bn">সিনক্রোনাস ট্রান্সমিশনের বৈশিষ্ট্য হলো—
+        <span class="q-gloss">Features of synchronous transmission? &nbsp;i. Higher efficiency &nbsp;ii. Needs start/stop bits &nbsp;iii. Sent in blocks</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext">i ও ii</span></div>
+      <div class="opt correct"><span class="lbl">খ</span><span class="otext">i ও iii</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext">ii ও iii</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext">i, ii ও iii</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>Synchronous = higher efficiency (i) and data in <b>blocks</b> (iii). Start/stop bits (ii) belong to <i>asynchronous</i> transmission.</span></div>
+  </div>
+
+  <!-- Q21 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">২১</div>
+      <div class="q-text bn">শর্ত সাপেক্ষে তথ্য প্রদর্শনের জন্য কোন পদ্ধতি ব্যবহৃত হয়?
+        <span class="q-gloss">Which method displays data based on a condition?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext bn">সর্টিং</span></div>
+      <div class="opt correct"><span class="lbl">খ</span><span class="otext bn">কুয়েরি</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext bn">সার্চিং</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext bn">ইনডেক্সিং</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>A <b>query</b> retrieves and displays data that meets specified conditions.</span></div>
+  </div>
+
+  <!-- Q22 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">২২</div>
+      <div class="q-text bn">জিন থেরাপি ও বর্জ্য পরিষ্কার করণে কোন প্রযুক্তি ব্যবহৃত হয়?
+        <span class="q-gloss">Which technology is used in gene therapy and waste cleanup?</span></div></div>
+    <div class="opts">
+      <div class="opt correct"><span class="lbl">ক</span><span class="otext bn">জেনেটিক ইঞ্জিনিয়ারিং</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">ন্যানোটেকনোলজি</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext bn">বায়োইনফরমেটিক্স</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext bn">বায়োমেট্রিক</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>Gene therapy and bioremediation (waste cleanup using modified organisms) are applications of <b>Genetic Engineering</b>.</span></div>
+  </div>
+
+  <!-- Q23 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">২৩</div>
+      <div class="q-text bn">(32)<sub>8</sub> এর সমকক্ষ বাইনারি মান কোনটি?
+        <span class="q-gloss">Binary equivalent of octal (32)₈?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext mono">(011001)₂</span></div>
+      <div class="opt correct"><span class="lbl">খ</span><span class="otext mono">(011010)₂</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext mono">(010011)₂</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext mono">(111000)₂</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>Each octal digit → 3 bits: 3 → 011, 2 → 010, so (32)₈ = <b>011010₂</b> (= 26 in decimal).</span></div>
+  </div>
+
+  <!-- Stimulus for 24–25 -->
+  <div class="notice bn">
+    <b>উদ্দীপক (Q24–25):</b> একজন ডাটাবেজ প্রোগ্রামার (X) স্কুলের জন্য ডাটাবেজ তৈরি করেন। স্টুডেন্ট টেবিলে
+    নাম, রোল, শ্রেণি, শাখা, সেশন ও বেতন ফিল্ড আছে; রেজাল্ট টেবিলে আইডি, রোল, বিষয়, নম্বর ফিল্ড আছে।
+    তিনি রোল, শাখা ও শ্রেণি মিলে একটি কি (key) তৈরি করে রেজাল্ট টেবিলের সাথে রিলেশন করেন।
+  </div>
+
+  <!-- Q24 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">২৪</div>
+      <div class="q-text bn">উদ্দীপকের দুটি টেবিলের মধ্যে রিলেশনের নাম কী?
+        <span class="q-gloss">What is the relationship between the two tables?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext">one to one</span></div>
+      <div class="opt correct"><span class="lbl">খ</span><span class="otext">one to many</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">গ</span><span class="otext">many to many</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext">many to one</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>One student (unique key) has many result rows — one per subject → <b>one-to-many</b>.</span></div>
+  </div>
+
+  <!-- Q25 -->
+  <div class="q-card">
+    <div class="q-head"><div class="q-num">২৫</div>
+      <div class="q-text bn">স্টুডেন্ট টেবিলের ‘কি’ এর নাম কী?
+        <span class="q-gloss">The key (roll + section + class combined) is called?</span></div></div>
+    <div class="opts">
+      <div class="opt"><span class="lbl">ক</span><span class="otext bn">প্রাইমারি কি</span></div>
+      <div class="opt"><span class="lbl">খ</span><span class="otext bn">ফরেন কি</span></div>
+      <div class="opt correct"><span class="lbl">গ</span><span class="otext bn">কম্পোজিট কি</span><span class="check">✓</span></div>
+      <div class="opt"><span class="lbl">ঘ</span><span class="otext bn">মেইন কি</span></div>
+    </div>
+    <div class="reason"><span class="rk">কেন</span><span>A key formed by <b>combining several fields</b> (roll + section + class) is a <b>Composite key</b>.</span></div>
+  </div>
+
+  <footer>
+    তথ্য ও যোগাযোগ প্রযুক্তি · আলিম ২০২৬ · বিষয় কোড 240 · সেট ক &nbsp;•&nbsp; 25/25 solved<br>
+    Answers reflect standard ICT curriculum; Q3 &amp; Q17 note textbook variations.
+  </footer>
+
+</div>
+</body>
+</html>
